@@ -209,6 +209,34 @@ async function withMotion() {
   await g.close();
 }
 
+/** Normal speed with every animation: how long one person waits while three computers play. */
+async function pace() {
+  const g = await open('pace', 390, 664, { touch: true, calm: false, speed: 1, seed: 31 });
+  const { frame: f } = g;
+  await players(4, 0)(g);
+  await f.tap('.setup .start');
+  const waits = [];
+  while (waits.length < 6) {
+    const mode = await f.waitForSelector(drum, { timeout: 25000 }).then(() => f.getAttribute('#drum', 'data-mode'));
+    if (mode === 'again') break;
+    if (mode === 'roll') {
+      await f.tap(drum);
+      await f.waitForSelector('.cell.open');
+      await f.locator('.cell.open').first().tap();
+      // A scored line shows Next after the roller has passed.
+      await f.waitForFunction(() => /Next|is up/.test(document.querySelector('#drum-text').textContent));
+      if ((await f.getAttribute('#drum', 'data-mode')) === 'next') await f.tap(drum);
+    }
+    const from = Date.now();
+    await f.waitForSelector('#drum:not([disabled])', { timeout: 25000 });
+    waits.push((Date.now() - from) / 1000);
+    await g.check(`after wait ${waits.length}`);
+  }
+  console.log(`pace: waits for three computers, in seconds: ${waits.map((w) => w.toFixed(1)).join(', ')}`);
+  if (Math.max(...waits) > 16) g.fail('a person waits more than 16 seconds');
+  await g.close();
+}
+
 /** Turning the phone mid-game keeps the same board. */
 async function turnedPhone() {
   const g = await open('turned', 390, 664, { touch: true, seed: 3 });
@@ -239,6 +267,7 @@ const runs = {
   keyboard: keyboardOnly,
   motion: withMotion,
   turned: turnedPhone,
+  pace,
 };
 // Three at a time: each is its own browser context. ONLY=phone,motion runs just those.
 const only = process.env.ONLY?.split(',');
