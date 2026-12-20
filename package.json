@@ -1,0 +1,22 @@
+{
+  "name": "steamroller",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "npm run build && node tests/browser/play.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "axe-core": "^4.10.0",
+    "playwright-core": "1.65.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
+  }
+}

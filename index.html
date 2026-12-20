@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#001D20">
+<meta name="description" content="A dice board game for 2 to 4 players, or against the computer. Roll, claim a matching cell, make lines of three.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>Steamroller</title>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<main id="app" data-screen="setup">
+  <form id="setup" class="setup" autocomplete="off">
+    <div class="sample" aria-hidden="true">
+      <span>3</span><span>6</span><span></span><span></span><span></span><span>1</span><span>4</span><span>2</span>
+      <svg viewBox="0 0 448 46" preserveAspectRatio="xMidYMid meet"><rect x="118" y="6" width="156" height="34" rx="17" fill="#EE6F8E"/><g fill="#001D20"><circle cx="139" cy="23" r="7"/><circle cx="196" cy="23" r="7"/><circle cx="253" cy="23" r="7"/></g></svg>
+    </div>
+    <h1>Steamroller</h1>
+    <p class="lead">Roll the die and claim a cell with that number. Three of your cells in a line score a point.</p>
+    <fieldset>
+      <legend>Players</legend>
+      <div class="counts" id="counts"></div>
+    </fieldset>
+    <div class="seats" id="seats"></div>
+    <p class="note" id="terms"></p>
+    <button class="start" type="submit">Start game</button>
+  </form>
+
+  <section id="game" class="game" aria-label="Game" hidden>
+    <div class="panel">
+      <div class="head">
+        <h1 id="headline"></h1>
+        <button type="button" id="quit" class="quit" aria-label="New game" title="New game">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p id="hint" class="hint"></p>
+      <div id="lanes" class="lanes" role="group" aria-label="Scores"></div>
+      <button type="button" id="drum" class="drum"><span id="die" class="die"></span><span id="drum-text"></span></button>
+      <p id="rule" class="rule"></p>
+    </div>
+    <div id="board" class="board" role="group" aria-label="Board"></div>
+  </section>
+
+  <dialog id="leave" aria-labelledby="leave-title">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p>The board and scores will be lost.</p>
+    <form method="dialog">
+      <button value="stay" class="plain">Keep playing</button>
+      <button value="leave" class="start">New game</button>
+    </form>
+  </dialog>
+  <p id="say" class="sr" aria-live="polite"></p>
+</main>
+</body>
+</html>
